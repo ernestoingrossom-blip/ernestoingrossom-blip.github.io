@@ -1,0 +1,79 @@
+/* Layout containment: no component should dictate a width larger than its viewport. */
+  .site, .site > section, .home-page, .play-page, .math-page,
+  .style-gallery, .gallery-top, .style-cards, .style-choice,
+  .style-thumb, .style-thumb-panel, .style-meta, .style-selected,
+  .game-layout, .play-card, .side, .goal-card, .sectiontop,
+  .board-pair, .board-panel, .board-area, .grid-board,
+  .statrow, .stat, .board-caption, .message, .actions {min-width:0;max-width:100%}
+  .site {overflow-wrap:break-word}
+  .sectiontop, .board-panel-label, .board-caption {flex-wrap:wrap}
+  .sectiontop > div, .board-panel-label > div {min-width:0;flex:1 1 auto}
+  .live {flex:0 1 auto;min-width:0}
+  .statrow {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat {min-width:0;overflow-wrap:anywhere}
+  .stat label {hyphens:auto}
+  .stat b {font-variant-numeric:tabular-nums}
+  .style-cards {width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .style-thumb-panel, .style-thumb-board {min-width:0;max-width:100%}
+  .style-choice {min-width:0}
+  .style-meta {overflow-wrap:break-word}
+  .style-selected {max-width:100%;flex-wrap:wrap;white-space:normal}
+  .home-meta {max-width:100%;min-width:0}
+  .board-pair {width:100%;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .board-panel {width:100%;min-width:0}
+  /* Always let each 8x8 board determine its own height.
+     The previous aspect-ratio:1.14 on board-area clipped entire rows. */
+  .board-area {
+    width:100%;height:auto;min-height:0;aspect-ratio:auto;
+    padding:clamp(10px,1.7vw,18px);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .board-area::before, .board-area::after {aspect-ratio:1;height:auto}
+  .board-area::before {width:min(190px,70%)}
+  .board-area::after {width:min(300px,90%)}
+  .grid-board {
+    --n:8;
+    width:min(100%,395px);max-width:100%;height:auto;aspect-ratio:1 / 1;
+    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-template-rows:repeat(8,minmax(0,1fr));
+    gap:clamp(3px,0.5vw,6px);
+    flex:0 1 auto;
+  }
+  .grid-board .tile {min-width:0;min-height:0;width:100%;height:100%;aspect-ratio:auto}
+  .board-hint,.board-caption,.card-sub,.rule,.gallery-note {overflow-wrap:break-word}
+  /* Scale the style cards before they become too narrow to read. */
+  @media (max-width:1050px) and (min-width:901px) {
+    .style-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:900px) {
+    .style-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:700px) {
+    .board-pair {grid-template-columns:minmax(0,1fr)}
+    .board-panel {width:100%;max-width:510px;margin-inline:auto}
+    .board-area {padding:clamp(10px,2.5vw,20px)}
+  }
+  @media (max-width:580px) {
+    .style-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .site {width:calc(100% - 22px)}
+    .play-page .game-layout .play-card {padding:clamp(12px,3.3vw,17px)}
+    .board-area {padding:clamp(8px,2.6vw,15px)}
+    .style-thumb-panel {padding:clamp(6px,2vw,10px)}
+    .style-thumb-board {gap:clamp(1px,0.5vw,3px)}
+    .board-pair {gap:20px}
+    .board-caption {align-items:start}
+    .actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+    .actions .btn {width:100%;min-width:0;white-space:normal}
+    .actions .btn-primary {grid-column:1/-1}
+  }
+  @media (max-width:350px) {
+    .statrow {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .statrow .stat:last-child {grid-column:1/-1}
+    .stat label {min-height:0}
+    .style-thumb {padding:10px 7px;min-height:0}
+    .style-meta {padding:10px 7px;min-height:100px}
+    .style-thumb-head {font-size:9px;letter-spacing:0}
+    .style-selected {border-radius:12px}
+    .nav-link {padding-inline:5px}
+    .board-panel-label h3 {font-size:17px}
+  }

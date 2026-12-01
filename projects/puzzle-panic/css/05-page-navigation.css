@@ -1,0 +1,63 @@
+/* Hash-routed pages: Home -> Play, plus an intentionally empty Mathematics page. */
+  [data-page][hidden] {display:none!important}
+  body[data-theme] .top-link {color:var(--pp-muted)}
+  body[data-theme] .top-link:hover {color:var(--pp-accent)}
+  .brand-link {display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit;min-width:0}
+  .primary-nav {display:flex;align-items:center;gap:8px}
+  .nav-link {display:inline-flex;align-items:center;justify-content:center;min-height:37px; padding:9px 13px;border-radius:10px;border:1px solid transparent;text-decoration:none;font-size:12px;font-weight:680;color:var(--pp-muted);transition:background .18s,color .18s,border .18s}
+  .nav-link:hover {border-color:var(--pp-outline);color:var(--pp-color)}
+  .nav-link[aria-current="page"]{color:var(--pp-primary-text);background:var(--pp-primary);border-color:var(--pp-primary)}
+  .home-hero{padding:49px 0 15px;max-width:940px}
+  .home-hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:18px}
+  .home-hero h1 em{display:block}
+  .home-hero .lede{font-size:clamp(13px,1.4vw,16px);line-height:1.75;max-width:680px}
+  .home-eyebrow {font-size:11px;text-transform:uppercase;letter-spacing:.20em;color:var(--pp-accent);font-weight:750}
+  .home-meta{display:flex;flex-wrap:wrap;gap:12px;margin:23px 0 0;color:var(--pp-muted);font-size:11px}
+  .home-meta span{border:1px solid var(--pp-outline);border-radius:999px;padding:8px 11px}
+  .home-page .style-gallery{margin:24px 0 10px}
+  .home-page .style-gallery .gallery-note{max-width:330px}
+  .home-cta{display:flex;flex-direction:column;align-items:center;gap:13px;margin:32px 0 46px;padding:24px 15px 0;border-top:1px solid var(--pp-outline)}
+  .play-now{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-width:236px;text-align:center;padding:17px 25px;border-radius:calc(var(--pp-radius)/2 + 3px);border:1px solid var(--pp-primary);text-decoration:none;background:var(--pp-primary);color:var(--pp-primary-text);font-size:16px;font-weight:850;letter-spacing:.035em;box-shadow:0 8px 36px color-mix(in srgb,var(--pp-accent) 17%,transparent);transition:transform .18s,filter .18s}
+  .play-now:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .play-now:focus-visible,.nav-link:focus-visible{outline:3px solid var(--pp-tint);outline-offset:3px}
+  .cta-sub{color:var(--pp-muted);font-size:12px;margin:0;text-align:center}
+  .play-page .intro{padding-top:38px;padding-bottom:18px}
+  .play-page .intro h1{font-size:clamp(34px,4.2vw,53px)}
+  .play-page .game-layout{margin:0}
+  .play-page .instructions{grid-template-columns:1fr!important;}
+  .play-page .instructions .goal-card{padding:21px 23px}
+  .play-page .instructions .card-sub{max-width:700px}
+  .play-page .instructions .rule{max-width:860px}
+  .play-page .style-gallery,.play-page .math-card{display:none}
+  .play-page .board-pair{gap:clamp(13px,2vw,27px)}
+  .math-page{padding:46px 0 60px;min-height:63vh}
+  .math-page h1{font-size:clamp(42px,5.5vw,70px)}
+  .math-page .math-empty{min-height:320px}
+  body[data-theme="ivory"] .brand strong{color:var(--pp-color)}
+  body[data-theme="arcade"] .play-now{border-radius:3px}
+  body[data-theme="graphite"] .play-now{border-radius:0}
+  /* Thumbnails show the real 8x8 scale, rather than smaller board sizes. */
+  .style-thumb-board{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:142px}
+  .style-thumb-board span{border-width:1px}
+  .style-thumb{min-height:209px}
+  .style-thumb-label{display:block;text-align:center;color:var(--sw-text);opacity:.75;margin-top:11px;font-size:9px;font-family:var(--sw-font);letter-spacing:.12em;font-weight:700}
+  @media(max-width:800px){.home-hero{padding-top:34px}.home-cta{margin-top:28px}}
+  @media(max-width:600px){
+    .site{width:min(calc(100% - 22px),1180px)}
+    header{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding-bottom:12px}
+    .top-right{width:100%;justify-content:space-between;gap:5px}
+    .primary-nav{width:100%;justify-content:space-between;gap:4px}
+    .nav-link{min-height:37px;padding:8px 10px;font-size:11px;flex:1}
+    .preview-tag{display:none}
+    .home-hero{padding:32px 3px 8px}
+    .home-hero h1{font-size:clamp(41px,11vw,58px)}
+    .home-hero .lede{font-size:13px}
+    .home-meta{gap:6px}
+    .home-meta span{font-size:10px;padding:7px 9px}
+    .home-cta{margin-bottom:30px}
+    .play-page .intro{padding:23px 3px 18px}
+    .play-page .intro h1{font-size:37px}
+    .math-page{padding-top:30px}
+    .style-thumb{min-height:185px}
+    .style-thumb-board{max-width:118px;gap:2px}
+  }

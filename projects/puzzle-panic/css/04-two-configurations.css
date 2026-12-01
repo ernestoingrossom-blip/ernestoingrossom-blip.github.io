@@ -1,0 +1,23 @@
+.game-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+    .side {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .selectors {margin-bottom:16px}
+    .selectors-detail {font-size:11px;color:var(--pp-muted);margin-left:auto}
+    .board-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 7px}
+    .board-panel {min-width:0}
+    .board-panel-label {display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .board-seq {display:block;color:var(--pp-accent);font-weight:800;font-size:9px;letter-spacing:.16em;margin-bottom:5px}
+    .board-panel-label h3 {font-size:clamp(15px,1.7vw,20px);line-height:1.1;font-weight:700;color:var(--pp-color);margin:0}
+    .board-type {font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--pp-primary-text);background:var(--pp-primary);border-radius:6px;padding:6px 7px;white-space:nowrap}
+    .board-type.static {color:var(--pp-accent);background:transparent;border:1px solid var(--pp-outline)}
+    .board-area {min-height:0;aspect-ratio:1.14;padding:18px 12px}
+    .grid-board {--n:8;width:min(100%,395px);gap:clamp(3px,.65vw,6px)}
+    .target-board .tile {cursor:default;pointer-events:none}
+    .target-board .tile:hover {transform:none}
+    .board-hint {font-size:11px;color:var(--pp-muted);line-height:1.45;margin:9px 1px 0}
+    .board-caption {border-top:1px solid var(--pp-outline);margin-top:16px;padding-top:14px}
+    .game-layout .goal-card, .game-layout .math-card {min-width:0}
+    .game-layout .math-card .card-sub {max-width:540px}
+    body[data-theme="arcade"] .board-type {border-radius:2px}
+    @media(max-width:800px){.board-pair{gap:13px}.board-area{padding:13px 8px}.board-panel-label{gap:6px}.board-type{font-size:8px}.selectors-detail{display:none}}
+    @media(max-width:700px){.board-pair{grid-template-columns:1fr;gap:19px}.board-area{aspect-ratio:auto;padding:21px 10px}.grid-board{width:min(100%,395px)}.side{grid-template-columns:1fr}.board-panel-label h3{font-size:19px}.board-panel{max-width:510px;width:100%;margin:auto}}
+    @media(max-width:430px){.board-area{padding:15px 9px}.board-panel-label h3{font-size:18px}.grid-board{width:min(100%,360px);gap:4px}.stat{padding:10px 7px}.stat b{font-size:17px}.stat label{min-height:27px}.board-pair{gap:21px}.play-card{padding:17px 13px}}

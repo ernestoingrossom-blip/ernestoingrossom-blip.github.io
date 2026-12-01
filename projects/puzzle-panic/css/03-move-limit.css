@@ -1,0 +1,3 @@
+body[data-theme] .stat.moves-budget b {color:var(--pp-tint)}
+  body[data-theme] .dot-status.failed {background:var(--pp-tint)}
+  body[data-theme] .stat.moves-budget {min-width:0}

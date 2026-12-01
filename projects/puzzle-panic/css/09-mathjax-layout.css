@@ -1,0 +1,38 @@
+/* MathJax SVG: all equations are authored in TeX and rendered locally. */
+.math-page .mp-math{font-family:inherit;font-style:normal;white-space:normal;color:var(--pp-color)}
+.math-page .mp-math mjx-container{display:inline-block;max-width:100%;vertical-align:middle}
+.math-page .mp-formula{display:block;position:relative;min-width:0;max-width:100%;padding:20px 18px;line-height:1.5;font-family:inherit;font-size:clamp(15px,2vw,23px);overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;scrollbar-width:thin;}
+.math-page .mp-formula mjx-container[display="true"]{max-width:none;min-width:max-content;margin:.12em auto!important;line-height:1.2}
+.math-page .mp-formula.key mjx-container{color:var(--pp-accent)}
+.math-page .mp-inline-formula{font-family:inherit;font-size:clamp(16px,1.9vw,23px)}
+.math-page .mp-info b,.math-page .mp-data-item strong{font-family:inherit}
+.math-page .mp-vector{font-family:inherit;line-height:1.65;font-size:clamp(14px,1.75vw,21px);overflow-x:auto;white-space:nowrap;padding-bottom:5px}
+.math-page .mp-summary .mp-summary-lines div{font-family:inherit;overflow-x:auto;overflow-wrap:normal;scrollbar-width:thin;}
+.math-page .mp-summary-label{display:block;color:var(--pp-muted);font-size:11px;font-family:var(--pp-font);font-weight:650;letter-spacing:.03em;margin-bottom:7px}
+.math-page .mp-summary .mp-math{display:block;font-size:clamp(13px,1.2vw,17px);white-space:nowrap}
+.math-page .mp-label-above{margin:20px 0 -10px;text-align:center}
+.math-page mjx-container svg{max-width:none;height:auto;overflow:visible}
+@media(max-width:520px){.math-page .mp-formula{padding:15px 9px;font-size:clamp(13px,3.7vw,17px)}.math-page .mp-inline-formula{font-size:18px}}
+.tile.solve-flash { z-index:4; animation:solve-step 1.2s ease both; }
+@keyframes solve-step {
+  0% { transform:scale(1); }
+  28% { transform:scale(1.2); border-color:var(--warm); box-shadow:0 0 0 5px color-mix(in srgb,var(--warm) 22%,transparent),0 0 24px color-mix(in srgb,var(--warm) 45%,transparent); }
+  60% { transform:scale(.94); }
+  100% { transform:scale(1); }
+}
+.end-screen { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:22px; background:rgba(2,10,17,.78); backdrop-filter:blur(10px); opacity:0; transition:opacity .28s ease; }
+.end-screen[hidden] { display:none; }
+.end-screen.is-open { opacity:1; }
+.end-card { width:min(100%,440px); padding:38px 30px 32px; text-align:center; border:1px solid #376071; border-radius:24px; background:radial-gradient(ellipse at 50% 0%,#17465a 0%,transparent 70%),linear-gradient(155deg,#0d293b,#071a29); box-shadow:0 28px 100px #0009; transform:translateY(16px) scale(.97); transition:transform .36s cubic-bezier(.2,.8,.2,1); }
+.is-open .end-card { transform:translateY(0) scale(1); }
+.end-mark { display:flex; justify-content:center; gap:7px; margin:0 auto 20px; }
+.end-mark span { display:block; width:13px; height:13px; border:1px solid var(--cyan); border-radius:4px; background:var(--cyan); box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 48%,transparent); transform:rotate(45deg); }
+.end-mark span:nth-child(2) { background:var(--warm); border-color:var(--warm); animation:end-spark .9s ease-in-out infinite alternate; }
+.end-mark span:nth-child(3) { animation:end-spark .9s .22s ease-in-out infinite alternate; }
+@keyframes end-spark { to { transform:rotate(45deg) scale(.68); opacity:.55; } }
+.end-card .mini-upper { color:var(--cyan); }
+.end-card h2 { margin:12px 0 9px; color:#f1fbff; font:500 clamp(32px,7vw,45px)/1.1 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
+.end-card p:not(.mini-upper) { margin:0 auto 24px; color:#a9c2cc; font-size:13px; line-height:1.6; }
+.end-action { min-width:160px; padding:12px 20px; font-size:13px; }
+@media(max-width:600px) { .end-card { padding:32px 22px 26px; border-radius:20px; } }
+@media(prefers-reduced-motion:reduce) { .end-screen,.end-card,.tile.solve-flash,.end-mark span { animation:none!important; transition:none!important; transform:none!important; } }

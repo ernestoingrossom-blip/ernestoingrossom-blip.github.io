@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9241f">
+  <title>Advent Calendar of Sporadic Simple Groups — 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+    :root {
+      --paper: #fbf4e9;
+      --paper-dim: #e8d8c5;
+      --red: #a8201c;
+      --red-deep: #741916;
+      --red-dark: #531410;
+      --line: rgba(255,246,230,.79);
+      --ink: #35100e;
+      --gold: #dcae62;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--paper);
+      background:
+        linear-gradient(rgba(103,18,14,.28), rgba(103,18,14,.28)),
+        radial-gradient(ellipse at 50% -12%, #d34432 0, transparent 52%),
+        var(--red);
+      font-family: "DM Sans", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      opacity: .30;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255,248,229,.7) .7px, transparent .8px),
+        radial-gradient(rgba(42,3,0,.42) .6px, transparent .7px),
+        repeating-linear-gradient(0deg, transparent 0 4px, rgba(255,255,255,.06) 5px 6px);
+      background-size: 11px 11px, 17px 19px, 100% 6px;
+      mix-blend-mode: screen;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: clamp(54px, 8vw, 98px) 0 50px;
+    }
+    .kicker {
+      margin: 0 0 17px;
+      font: 500 .74rem/1 "DM Mono", monospace;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      color: #f8d8a3;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 900px;
+      margin: 0 auto;
+      font: 600 clamp(3rem, 7.7vw, 6.8rem)/.86 "Playfair Display", Georgia, serif;
+      letter-spacing: -.075em;
+      text-wrap: balance;
+    }
+    h1 span { display:block; font-style: italic; font-weight: 500; }
+    .year {
+      display: inline-block;
+      margin: 24px 0 0;
+      transform: rotate(-4deg);
+      border-bottom: 3px solid var(--paper);
+      font: italic clamp(1.6rem, 3.5vw, 2.7rem)/1 "Playfair Display", Georgia, serif;
+      letter-spacing: .11em;
+    }
+    .introduction {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(30px, 7vw, 95px);
+      align-items: start;
+      padding: 54px 0 70px;
+      border-top: 1px solid rgba(255,246,230,.5);
+    }
+    h2 {
+      font: 600 clamp(2.25rem, 4vw, 3.7rem)/.95 "Playfair Display", Georgia, serif;
+      letter-spacing: -.05em;
+    }
+    .introduction p {
+      max-width: 690px;
+      margin-bottom: 16px;
+      color: var(--paper-dim);
+      font-size: clamp(1rem, 1.45vw, 1.16rem);
+      line-height: 1.65;
+    }
+    .introduction p:first-child { color: var(--paper); }
+
+    .historical {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1fr;
+      align-items: end;
+      gap: clamp(16px, 4vw, 52px);
+      padding: 20px 4% 80px;
+    }
+    .archive-note {
+      grid-column: 1 / -1;
+      width: min(640px, 100%);
+      justify-self: center;
+      margin: 0 0 10px;
+      text-align: center;
+      color: var(--paper-dim);
+      font-size: .96rem;
+      line-height: 1.5;
+    }
+    .artifact {
+      display: block;
+      width: min(100%, 230px);
+      justify-self: center;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .artifact:hover, .artifact:focus-visible { transform: translateY(-7px) rotate(0deg) !important; filter: drop-shadow(0 12px 12px rgba(49,2,0,.3)); outline: none; }
+    .polaroid {
+      overflow: hidden;
+      padding: 8px 8px 37px;
+      background: #f5eee4;
+      border: 1px solid rgba(92,28,22,.25);
+      box-shadow: 2px 5px 0 rgba(63,8,5,.19);
+    }
+    .portrait-image {
+      display: block;
+      width: 100%;
+      height: 202px;
+      object-fit: cover;
+      object-position: center;
+      background: #ddd0cc;
+    }
+    .gorenstein { transform: rotate(-8deg); }
+    .thompson { transform: rotate(7deg); }
+    .caption {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      font: italic 1.18rem/1 "Playfair Display", Georgia, serif;
+      color: #3d1c17;
+    }
+    .atlas {
+      width: min(100%, 185px);
+      transform: rotate(-13deg) translateY(12px);
+    }
+    .atlas-cover {
+      display: block;
+      height: 222px;
+      border: 5px solid #f3eadf;
+      box-shadow: 2px 6px 0 rgba(63,8,5,.26);
+      background: #a8201c;
+    }
+    .atlas-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .atlas-label {
+      display: block;
+      margin-top: 11px;
+      color: var(--paper);
+      text-align: center;
+      font: 500 .68rem/1.2 "DM Mono", monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .calendar-section {
+      padding: 0 0 78px;
+      text-align: center;
+    }
+    .calendar-header { margin-bottom: 25px; }
+    .calendar-header h2 { margin-bottom: 12px; }
+    .calendar-header p {
+      max-width: 640px;
+      margin: auto;
+      color: var(--paper-dim);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .time-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 8px 11px;
+      border: 1px solid rgba(255,246,230,.42);
+      border-radius: 99px;
+      color: var(--paper);
+      font: .67rem/1.1 "DM Mono", monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .time-note::before { content: "✦"; color: #f7ce8e; }
+    .calendar-shell {
+      padding: clamp(12px, 2vw, 24px);
+      background: rgba(91,17,13,.32);
+      border: 1px solid rgba(255,246,230,.68);
+      box-shadow: 0 16px 35px rgba(70, 4, 2, .21);
+    }
+    .weekdays, .doors {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .weekdays { border-bottom: 1px solid var(--line); }
+    .weekdays span {
+      padding: 0 3px 10px;
+      color: #f4d49c;
+      font: 500 clamp(.57rem, 1.1vw, .76rem)/1 "DM Mono", monospace;
+      letter-spacing: .11em;
+    }
+    .blank { min-height: clamp(88px, 12vw, 146px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .blank:nth-child(2) { border-right: 1px solid var(--line); }
+    .door {
+      position: relative;
+      display: flex;
+      min-height: clamp(88px, 12vw, 146px);
+      padding: 9px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 17% 16%, rgba(255,255,255,.17) 0 1px, transparent 1.8px),
+        linear-gradient(135deg, rgba(255,255,255,.07), transparent 34%),
+        rgba(136,28,23,.56);
+      text-decoration: none;
+      font-family: inherit;
+      isolation: isolate;
+    }
+    .door:nth-child(7n) { border-right: 0; }
+    .door::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .22;
+      background-image: repeating-linear-gradient(18deg, transparent 0 5px, rgba(255,255,255,.22) 6px 7px);
+    }
+    .door::after {
+      position: absolute;
+      top: 8px;
+      left: 9px;
+      color: #fae5bf;
+      content: attr(data-day);
+      font: 500 clamp(.68rem, 1.45vw, .94rem)/1 "DM Mono", monospace;
+    }
+    .door.locked { cursor: default; }
+    .door.locked .lock { display: block; font-size: clamp(1.55rem, 3vw, 2.7rem); opacity: .94; }
+    .door.unlocked {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(255,235,179,.18) 0 2px, transparent 2.7px),
+        linear-gradient(145deg, rgba(255,255,255,.12), transparent 45%),
+        #bd372d;
+      cursor: pointer;
+    }
+    .door.unlocked:hover, .door.unlocked:focus-visible {
+      z-index: 2;
+      background-color: #d04838;
+      box-shadow: inset 0 0 0 2px #f2cf90, 0 0 21px rgba(255,229,177,.32);
+      outline: 0;
+    }
+    .group-symbol {
+      margin-top: 13px;
+      color: #fff7e8;
+      font: 500 clamp(1.55rem, 4vw, 3.8rem)/1 "Playfair Display", Georgia, serif;
+      letter-spacing: -.055em;
+    }
+    .door.newly-open { animation: reveal .88s cubic-bezier(.2,.72,.16,1) both; }
+    @keyframes reveal {
+      0% { transform: perspective(650px) rotateY(-88deg) scale(.95); transform-origin: left; filter: brightness(1.55); }
+      58% { transform: perspective(650px) rotateY(10deg) scale(1.02); }
+      100% { transform: perspective(650px) rotateY(0) scale(1); }
+    }
+    footer {
+      padding: 26px 0 42px;
+      border-top: 1px solid rgba(255,246,230,.48);
+      text-align: center;
+      color: var(--paper-dim);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    footer a { color: #ffe0a4; text-underline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 24px, 1200px); }
+      .introduction { grid-template-columns: 1fr; padding: 42px 0 48px; gap: 17px; }
+      .historical { gap: 13px; padding: 12px 1% 56px; }
+      .portrait-image { height: 130px; }
+      .atlas-cover { height: 150px; }
+      .polaroid { padding: 5px 5px 27px; }
+      .caption { margin-top: 5px; font-size: .8rem; }
+      .atlas { transform: rotate(-10deg) translateY(8px); }
+      .atlas-label { display:none; }
+      .calendar-shell { padding: 8px; }
+      .weekdays span { padding-bottom: 7px; letter-spacing: .03em; }
+      .blank, .door { min-height: 71px; padding: 5px; }
+      .door::after { top: 6px; left: 6px; }
+      .group-symbol { margin-top: 9px; font-size: clamp(1.05rem, 5.6vw, 1.6rem); }
+    }
+    @media (max-width: 390px) {
+      .historical { grid-template-columns: .9fr 1fr .9fr; gap: 5px; }
+      .portrait-image { height: 111px; }
+      .atlas-cover { height: 127px; }
+      .blank, .door { min-height: 61px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../projects-frame.css">
+</head>
+<body>
+  <div class="projects-frame" role="navigation" aria-label="Personal website"><a href="../../index.html">Ernesto Ingrosso · Mathematics</a><a href="../../projects.html">← Back to Projects</a></div>
+  <main class="wrap">
+    <header class="hero">
+      <p class="kicker">A Christmas journey through finite symmetry</p>
+      <h1>Advent Calendar of the <span>Sporadic Simple Groups</span></h1>
+      <div class="year">2026</div>
+    </header>
+
+    <section class="introduction" aria-labelledby="introduction-title">
+      <h2 id="introduction-title">Twenty-six exceptions.</h2>
+      <div>
+        <p>Finite simple groups are the indivisible building blocks of finite symmetry. The classification theorem places them in a small number of infinite families, together with exactly twenty-six exceptional groups.</p>
+        <p>These exceptional objects are the sporadic simple groups. Their discoveries range from Mathieu’s nineteenth-century permutation groups to the Monster, and their constructions bring together combinatorics, lattices, geometry, representation theory, and the ATLAS.</p>
+      </div>
+    </section>
+
+    <section class="calendar-section" aria-labelledby="calendar-title">
+      <div class="calendar-header">
+        <p class="kicker">1–26 December</p>
+        <h2 id="calendar-title">Advent Calendar 2026</h2>
+        <p>A new door becomes available each day. Once open, it leads to the corresponding English Wikipedia article.</p>
+        <div class="time-note" id="time-note">Checking today’s date</div>
+      </div>
+      <div class="calendar-shell">
+        <div class="weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="doors" id="doors" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="historical" aria-label="Historical figures and reference book">
+      <p class="archive-note">Three figures and a book at the heart of the modern study of finite simple groups.</p>
+      <a class="artifact gorenstein" href="https://en.wikipedia.org/wiki/Daniel_Gorenstein" target="_blank" rel="noopener noreferrer" aria-label="Daniel Gorenstein on Wikipedia">
+        <span class="polaroid"><img class="portrait-image" src="assets/gorenstein.png" alt="Daniel Gorenstein wearing a Santa hat"><span class="caption">Daniel Gorenstein</span></span>
+      </a>
+      <a class="artifact atlas" href="https://en.wikipedia.org/wiki/ATLAS_of_Finite_Groups" target="_blank" rel="noopener noreferrer" aria-label="ATLAS of Finite Groups on Wikipedia">
+        <span class="atlas-cover"><img src="assets/atlas-of-finite-groups-cover.jpg" alt="Cover of the ATLAS of Finite Groups"></span><span class="atlas-label">ATLAS of Finite Groups</span>
+      </a>
+      <a class="artifact thompson" href="https://en.wikipedia.org/wiki/John_G._Thompson" target="_blank" rel="noopener noreferrer" aria-label="John G. Thompson on Wikipedia">
+        <span class="polaroid"><img class="portrait-image" src="assets/thompson.png" alt="John G. Thompson wearing a Santa hat"><span class="caption">John G. Thompson</span></span>
+      </a>
+    </section>
+
+    <footer>
+      An idea by Ernesto Ingrosso — Advent Calendar of Sporadic Simple Groups 2026.<br>
+      <a href="mailto:ernesto.ingrosso2@unina.it">ernesto.ingrosso2@unina.it</a> · <a href="../../projects.html">Back to Projects</a>
+    </footer>
+  </main>
+
+  <script>
+    const groups = [
+      { symbol: "M₁₁", name: "Mathieu group M11", url: "https://en.wikipedia.org/wiki/Mathieu_group_M11" },
+      { symbol: "M₁₂", name: "Mathieu group M12", url: "https://en.wikipedia.org/wiki/Mathieu_group_M12" },
+      { symbol: "M₂₂", name: "Mathieu group M22", url: "https://en.wikipedia.org/wiki/Mathieu_group_M22" },
+      { symbol: "J₂", name: "Janko group J2", url: "https://en.wikipedia.org/wiki/Janko_group_J2" },
+      { symbol: "M₂₃", name: "Mathieu group M23", url: "https://en.wikipedia.org/wiki/Mathieu_group_M23" },
+      { symbol: "HS", name: "Higman–Sims group", url: "https://en.wikipedia.org/wiki/Higman%E2%80%93Sims_group" },
+      { symbol: "J₃", name: "Janko group J3", url: "https://en.wikipedia.org/wiki/Janko_group_J3" },
+      { symbol: "M₂₄", name: "Mathieu group M24", url: "https://en.wikipedia.org/wiki/Mathieu_group_M24" },
+      { symbol: "McL", name: "McLaughlin group", url: "https://en.wikipedia.org/wiki/McLaughlin_group" },
+      { symbol: "He", name: "Held group", url: "https://en.wikipedia.org/wiki/Held_group" },
+      { symbol: "Ru", name: "Rudvalis group", url: "https://en.wikipedia.org/wiki/Rudvalis_group" },
+      { symbol: "Suz", name: "Suzuki sporadic group", url: "https://en.wikipedia.org/wiki/Suzuki_sporadic_group" },
+      { symbol: "O’N", name: "O'Nan group", url: "https://en.wikipedia.org/wiki/O%27Nan_group" },
+      { symbol: "Co₃", name: "Conway group Co3", url: "https://en.wikipedia.org/wiki/Conway_group_Co3" },
+      { symbol: "Co₂", name: "Conway group Co2", url: "https://en.wikipedia.org/wiki/Conway_group_Co2" },
+      { symbol: "Fi₂₂", name: "Fischer group Fi22", url: "https://en.wikipedia.org/wiki/Fischer_group_Fi22" },
+      { symbol: "HN", name: "Harada–Norton group", url: "https://en.wikipedia.org/wiki/Harada%E2%80%93Norton_group" },
+      { symbol: "Ly", name: "Lyons group", url: "https://en.wikipedia.org/wiki/Lyons_group" },
+      { symbol: "Th", name: "Thompson group", url: "https://en.wikipedia.org/wiki/Thompson_group_(finite_group)" },
+      { symbol: "Fi₂₃", name: "Fischer group Fi23", url: "https://en.wikipedia.org/wiki/Fischer_group_Fi23" },
+      { symbol: "Co₁", name: "Conway group Co1", url: "https://en.wikipedia.org/wiki/Conway_group_Co1" },
+      { symbol: "J₄", name: "Janko group J4", url: "https://en.wikipedia.org/wiki/Janko_group_J4" },
+      { symbol: "Fi₂₄′", name: "Fischer group Fi24 prime", url: "https://en.wikipedia.org/wiki/Fischer_group_Fi24" },
+      { symbol: "B", name: "Baby Monster group", url: "https://en.wikipedia.org/wiki/Baby_Monster_group" },
+      { symbol: "J₁", name: "Janko group J1", url: "https://en.wikipedia.org/wiki/Janko_group_J1" },
+      { symbol: "M", name: "Monster group", url: "https://en.wikipedia.org/wiki/Monster_group" }
+    ];
+    const doors = document.getElementById("doors");
+    const timeNote = document.getElementById("time-note");
+
+    function romeDateParts() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      return Object.fromEntries(parts.filter(({ type }) => type !== "literal").map(({ type, value }) => [type, Number(value)]));
+    }
+
+    function availableDay() {
+      const { year, month, day } = romeDateParts();
+      if (year < 2026 || (year === 2026 && month < 12)) return 0;
+      if (year > 2026 || month > 12) return 26;
+      return Math.min(Math.max(day, 0), 26);
+    }
+
+    function pluralDoors(number) {
+      return number === 1 ? "door is" : "doors are";
+    }
+
+    function renderCalendar() {
+      const preview = new URLSearchParams(window.location.search).get("preview") === "door-1";
+      const available = preview ? Math.max(availableDay(), 1) : availableDay();
+      const seen = preview ? 0 : Number(localStorage.getItem("sporadic-calendar-2026-last-day") || 0);
+      const hasNewDoor = available > seen;
+      if (!preview) localStorage.setItem("sporadic-calendar-2026-last-day", String(Math.max(seen, available)));
+      const { day } = romeDateParts();
+      timeNote.textContent = preview
+        ? "Preview — the first door is open"
+        : available === 26
+        ? "All 26 doors are now open"
+        : available === 0
+          ? "The first door opens on 1 December"
+          : `${available} ${pluralDoors(available)} open`;
+
+      doors.innerHTML = "<div class=\"blank\" aria-hidden=\"true\"></div><div class=\"blank\" aria-hidden=\"true\"></div>";
+      groups.forEach((group, index) => {
+        const dayNumber = index + 1;
+        const unlocked = dayNumber <= available;
+        const door = document.createElement(unlocked ? "a" : "div");
+        door.className = `door ${unlocked ? "unlocked" : "locked"}${hasNewDoor && dayNumber > seen ? " newly-open" : ""}`;
+        door.dataset.day = String(dayNumber).padStart(2, "0");
+        if (unlocked) {
+          door.href = group.url;
+          door.target = "_blank";
+          door.rel = "noopener noreferrer";
+          door.title = `${group.name} — opens in a new tab`;
+          door.setAttribute("aria-label", `Day ${dayNumber}: ${group.name}. Opens Wikipedia in a new tab.`);
+          door.innerHTML = `<span class="group-symbol" aria-hidden="true">${group.symbol}</span>`;
+        } else {
+          door.setAttribute("aria-label", `Day ${dayNumber} is locked until ${dayNumber} December 2026.`);
+          door.innerHTML = '<span class="lock" aria-hidden="true">♢</span>';
+        }
+        doors.appendChild(door);
+      });
+    }
+    renderCalendar();
+    window.setInterval(renderCalendar, 60 * 1000);
+  </script>
+</body>
+</html>
