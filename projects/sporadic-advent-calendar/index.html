@@ -410,8 +410,8 @@
     function availableDay() {
       const { year, month, day } = romeDateParts();
       if (year < 2026 || (year === 2026 && month < 12)) return 0;
-      if (year > 2026 || month > 12) return 26;
-      return Math.min(Math.max(day, 0), 26);
+      if (year > 2026 || month > 12 || day >= 24) return 26;
+      return Math.min(Math.max(day, 0), 23);
     }
 
     function pluralDoors(number) {
@@ -419,15 +419,11 @@
     }
 
     function renderCalendar() {
-      const preview = new URLSearchParams(window.location.search).get("preview") === "door-1";
-      const available = preview ? Math.max(availableDay(), 1) : availableDay();
-      const seen = preview ? 0 : Number(localStorage.getItem("sporadic-calendar-2026-last-day") || 0);
+      const available = availableDay();
+      const seen = Number(localStorage.getItem("sporadic-calendar-2026-last-day") || 0);
       const hasNewDoor = available > seen;
-      if (!preview) localStorage.setItem("sporadic-calendar-2026-last-day", String(Math.max(seen, available)));
-      const { day } = romeDateParts();
-      timeNote.textContent = preview
-        ? "Preview — the first door is open"
-        : available === 26
+      localStorage.setItem("sporadic-calendar-2026-last-day", String(Math.max(seen, available)));
+      timeNote.textContent = available === 26
         ? "All 26 doors are now open"
         : available === 0
           ? "The first door opens on 1 December"
@@ -454,7 +450,30 @@
         doors.appendChild(door);
       });
     }
+
+    function romeClockParts(date) {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+      }).formatToParts(date);
+      return Object.fromEntries(parts.filter(({ type }) => type !== "literal").map(({ type, value }) => [type, Number(value)]));
+    }
+
+    function scheduleNextRomeMidnight() {
+      const now = new Date();
+      const { year, month, day, hour, minute, second } = romeClockParts(now);
+      const romeClockAsUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+      const romeOffset = romeClockAsUtc - now.getTime();
+      const nextMidnightAsUtc = Date.UTC(year, month - 1, day + 1);
+      const delay = Math.max(1, nextMidnightAsUtc - romeOffset - now.getTime() - (now.getTime() % 1000));
+      window.setTimeout(() => {
+        renderCalendar();
+        scheduleNextRomeMidnight();
+      }, delay);
+    }
+
     renderCalendar();
+    scheduleNextRomeMidnight();
     window.setInterval(renderCalendar, 60 * 1000);
   </script>
 </body>
