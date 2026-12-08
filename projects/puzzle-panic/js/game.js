@@ -74,8 +74,7 @@
       // verifies the true minimum in case a shorter equivalent pattern exists.
       let nextBoard, nextTarget;
       for (;;) {
-        nextTarget=Array.from({length:N},()=>Math.random()<.5?0:1);
-        nextBoard=nextTarget.slice();
+        const delta=Array(N).fill(0);
         const all=Array.from({length:N},(_,i)=>i);
         for(let j=all.length-1;j>0;j--) {
           const k=Math.floor(Math.random()*(j+1));
@@ -83,10 +82,28 @@
         }
         const difficultyRoll=Math.random();
         const pressCount=difficultyRoll<0.2?1:difficultyRoll<0.5?2:difficultyRoll<0.75?3:4;
-        for(const index of all.slice(0,pressCount))toggleAt(nextBoard,index);
-        const delta=nextBoard.map((v,i)=>v^nextTarget[i]);
+        for(const index of all.slice(0,pressCount))toggleAt(delta,index);
         const answer=solveState(delta);
-        if(answer && answer.weight===pressCount)break;
+        if(!answer || answer.weight!==pressCount)continue;
+
+        // Split the changed cells between the two boards. Their XOR, and
+        // therefore every solution and its length, stays exactly the same.
+        nextBoard=Array(N).fill(0);
+        nextTarget=Array(N).fill(0);
+        const differing=all.filter(i=>delta[i]);
+        const unchanged=all.filter(i=>!delta[i]);
+        for(let j=differing.length-1;j>0;j--) {
+          const k=Math.floor(Math.random()*(j+1));
+          [differing[j],differing[k]]=[differing[k],differing[j]];
+        }
+        const split=Math.floor(differing.length/2)+(differing.length%2 && Math.random()<.5 ? 1 : 0);
+        differing.forEach((i,j)=>{(j<split?nextBoard:nextTarget)[i]=1;});
+
+        // Up to two shared lights add variety without exceeding 18 per board.
+        const maxShared=Math.min(2,18-Math.ceil(differing.length/2));
+        const shared=Math.floor(Math.random()*(maxShared+1));
+        for(let j=0;j<shared;j++)nextBoard[unchanged[j]]=nextTarget[unchanged[j]]=1;
+        break;
       }
       board=nextBoard;target=nextTarget;start=nextBoard.slice();
       moves=0;history=[];hintAt=-1;statusOverride='';refresh();
