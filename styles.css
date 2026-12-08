@@ -22,3 +22,38 @@
 .publication-title-link:hover,.publication-title-link:focus{color:var(--amber);text-decoration:underline;text-underline-offset:.15em}
 .inner-page{background:#091019;isolation:isolate}
 .inner-page:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#091019;background-image:radial-gradient(1px 1px at 7% 13%,rgba(198,220,255,.62) 98%,transparent),radial-gradient(1px 1px at 19% 72%,rgba(163,201,245,.5) 98%,transparent),radial-gradient(1px 1px at 34% 29%,rgba(226,236,255,.55) 98%,transparent),radial-gradient(1px 1px at 47% 87%,rgba(152,190,236,.42) 98%,transparent),radial-gradient(1px 1px at 63% 18%,rgba(213,229,255,.58) 98%,transparent),radial-gradient(1px 1px at 78% 61%,rgba(169,207,255,.5) 98%,transparent),radial-gradient(1px 1px at 91% 34%,rgba(227,238,255,.48) 98%,transparent),radial-gradient(1.5px 1.5px at 86% 91%,rgba(198,220,255,.5) 98%,transparent),radial-gradient(ellipse at 52% 48%,rgba(31,67,112,.22),transparent 68%);background-size:230px 190px,310px 270px,370px 330px,430px 390px,510px 450px,590px 510px,670px 570px,790px 680px,100% 100%}
+
+/* Projects: keep cards and their previews inside narrow viewports. */
+@media (max-width: 760px) {
+  .page-intro:has(+ .project-list) h1 {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-list .project-feature {
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+  .project-list .project-feature-image { padding: 0; }
+  .project-list .project-feature-copy { min-width: 0; }
+  .project-list .project-feature h2 {
+    margin-top: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .project-list .project-feature a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .project-list .project-feature-image .calendar-image-link {
+    width: 100%;
+    margin-top: 0;
+  }
+  .project-list .project-feature-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 650;
+    object-fit: contain;
+  }
+}
