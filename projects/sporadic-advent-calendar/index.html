@@ -427,11 +427,20 @@
       return number === 1 ? "door is" : "doors are";
     }
 
+    const seenDayKey = "sporadic-calendar-2026-last-day";
+    let seenDay = 0;
+    let lastRenderedDay = -1;
+    try {
+      seenDay = Number(localStorage.getItem(seenDayKey)) || 0;
+    } catch {
+      // In-page memory is enough when browser storage is unavailable.
+    }
+
     function renderCalendar() {
       const available = availableDay();
-      const seen = Number(localStorage.getItem("sporadic-calendar-2026-last-day") || 0);
+      if (available === lastRenderedDay) return;
+      const seen = seenDay;
       const hasNewDoor = available > seen;
-      localStorage.setItem("sporadic-calendar-2026-last-day", String(Math.max(seen, available)));
       timeNote.textContent = available === 26
         ? "All 26 doors are now open"
         : available === 0
@@ -453,11 +462,20 @@
           door.setAttribute("aria-label", `Day ${dayNumber}: ${group.name}. Opens Wikipedia in a new tab.`);
           door.innerHTML = `<span class="group-symbol" aria-hidden="true">${group.symbol}</span>`;
         } else {
-          door.setAttribute("aria-label", `Day ${dayNumber} is locked until ${dayNumber} December 2026.`);
+          door.setAttribute("aria-label", `Day ${dayNumber} is locked until ${Math.min(dayNumber, 24)} December 2026.`);
           door.innerHTML = '<span class="lock" aria-hidden="true">♢</span>';
         }
         doors.appendChild(door);
       });
+      lastRenderedDay = available;
+      if (hasNewDoor) {
+        seenDay = available;
+        try {
+          localStorage.setItem(seenDayKey, String(seenDay));
+        } catch {
+          // Failure to remember an animation must not affect the doors.
+        }
+      }
     }
 
     function romeClockParts(date) {
